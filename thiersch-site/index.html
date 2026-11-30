@@ -417,6 +417,8 @@
     // Fotos vergroessern – wie ein Karussell: weiter/zurueck per Pfeil, Klick aufs Bild, Tastatur oder Wischen
     var lb = document.getElementById('lb'), lbImg = document.getElementById('lbImg'), lbCount = document.getElementById('lbCount');
     var gals = Array.prototype.slice.call(document.querySelectorAll('.gal img')), cur = 0, x0 = null;
+    /* Galerie sofort nach dem Laden der Seite im Hintergrund holen (statt erst beim Herunterscrollen) */
+    window.addEventListener('load', function () { gals.forEach(function (im) { im.decoding = 'async'; im.loading = 'eager'; }); });
     function showLb(i) {
         cur = (i + gals.length) % gals.length;
         lbImg.src = gals[cur].src; lbImg.alt = gals[cur].alt; lbCount.textContent = (cur + 1) + ' / ' + gals.length;
