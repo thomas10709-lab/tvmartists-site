@@ -1120,5 +1120,9 @@
             .catch(function () { /* Block bleibt unsichtbar */ });
     })();
     </script>
+    <script>
+    /* Galerie-Vorschaubilder sofort nach dem Laden der Seite im Hintergrund holen (statt erst beim Herunterscrollen) */
+    window.addEventListener('load', function () { document.querySelectorAll('#gallery img').forEach(function (im) { im.decoding = 'async'; im.loading = 'eager'; }); });
+    </script>
 </body>
 </html>
