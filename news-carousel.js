@@ -68,7 +68,7 @@
         // Text-News: Bild führt auf die eigene Seite (gleiches Fenster)
         var own = it.type === "article" && it.id;
         var ov = IMAGE_OVERRIDES[it.image] || null;
-        return { id: it.id || "", image: ov ? ov.image : it.image, webp: ov ? ov.webp : (it.webp || ""), alt: it.alt || "News", link: own ? "news-article.php?id=" + encodeURIComponent(it.id) : (it.link || ""), type: it.type || "", title: it.title || "", text: it.text || "", source: it.source || "", internal: !!own };
+        return { id: it.id || "", image: ov ? ov.image : it.image, webp: ov ? ov.webp : (it.webp || ""), alt: it.alt || "News", link: own ? "news-article.php?id=" + encodeURIComponent(it.id) : (it.link || ""), type: it.type || "", title: it.title || "", text: it.text || "", source: it.source || "", label: it.label || "", internal: !!own };
       });
       out.hadOwn = hadOwn;
       return loadI18n("").then(function (map) {
@@ -129,6 +129,11 @@
       // Foto: gut zwei Drittel der Kartenhoehe, Ausschnitt etwas unterhalb der Oberkante (28 %), damit bei Hochkant-Fotos (Instagram) das ganze Gesicht sichtbar ist
       ".news-card img{flex:0 0 68%;width:100%;min-height:0;object-fit:cover;object-position:50% 28%;border-radius:0;display:block}" +
       ".news-card-body{padding:14px 16px 14px;display:flex;flex-direction:column;gap:8px;flex:1;min-height:0;overflow:hidden}" +
+      // Name auf dem Foto (optional, Feld "label" der Karte): weiss, gross, oben im Bild, auf einem dezenten dunklen Verlauf
+      ".news-card-media{position:relative;flex:0 0 68%;min-height:0;display:block}" +
+      ".news-card-media img{flex:none;width:100%;height:100%;object-fit:cover;object-position:50% 28%;display:block}" +
+      ".news-card-media:after{content:\"\";position:absolute;left:0;right:0;top:0;height:42%;background:linear-gradient(to bottom,rgba(8,10,30,.6),rgba(8,10,30,0));pointer-events:none}" +
+      ".news-card-label{position:absolute;z-index:1;left:18px;right:18px;top:16px;color:#fff;font-weight:700;font-size:clamp(24px,7.4vw,32px);line-height:1.12;letter-spacing:.01em;text-shadow:0 2px 10px rgba(0,0,0,.55)}" +
       ".news-card-title{font-size:17px;font-weight:700;line-height:1.25;text-transform:uppercase;margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;flex:none}" +
       ".news-card-text{font-size:13px;line-height:1.45;color:#556;margin:0;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;min-height:0;flex:0 1 auto}" +
       ".news-card-foot{margin-top:auto;font-size:13px;display:flex;justify-content:space-between;gap:10px;flex:none}" +
@@ -145,11 +150,22 @@
     if (it.image) {
       var img = document.createElement("img");
       img.src = it.image; img.alt = it.alt || it.title || ""; img.loading = "lazy";
+      var holder = a;
+      if (it.label) { holder = document.createElement("div"); holder.className = "news-card-media"; a.appendChild(holder); }
       if (it.webp) {
         var pic = document.createElement("picture"), src = document.createElement("source");
         src.type = "image/webp"; src.srcset = it.webp;
-        pic.appendChild(src); pic.appendChild(img); a.appendChild(pic);
-      } else { a.appendChild(img); }
+        pic.appendChild(src); pic.appendChild(img); holder.appendChild(pic);
+      } else { holder.appendChild(img); }
+      if (it.label) {
+        // Zwei Zeilen: Zeilenumbruch oder "|" im Feld
+        var lab = document.createElement("div"); lab.className = "news-card-label";
+        String(it.label).split(/\s*(?:\n|\|)\s*/).filter(Boolean).forEach(function (part, k) {
+          if (k) { lab.appendChild(document.createElement("br")); }
+          lab.appendChild(document.createTextNode(part));
+        });
+        holder.appendChild(lab);
+      }
     }
     var body = document.createElement("div"); body.className = "news-card-body";
     var h = document.createElement("h3"); h.className = "news-card-title"; h.textContent = it.title; body.appendChild(h);

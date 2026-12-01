@@ -308,6 +308,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         $link = clean_link((string)($_POST['link'] ?? ''));
                         $title = clean_text((string)($_POST['title'] ?? ''), 200);
                         $body  = clean_body((string)($_POST['body'] ?? ''), 20000);
+                        $label = trim(preg_replace('/[<>]/', '', (string)($_POST['label'] ?? '')));
+                        $label = mb_substr($label, 0, 80);
                         $titleDe = clean_text((string)($_POST['title_de'] ?? ''), 200);
                         $bodyDe  = clean_body((string)($_POST['body_de'] ?? ''), 20000);
                         $dateIn  = (string)($_POST['date'] ?? '');
@@ -336,7 +338,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                                     }
                                 }
                             }
-                            with_lock($DATA, function () use ($JSON, $id, $cats, $alt, $link, $newTs, $title, $body, $titleDe, $bodyDe, $newImg, $IMG) {
+                            with_lock($DATA, function () use ($JSON, $id, $cats, $alt, $link, $newTs, $title, $body, $label, $titleDe, $bodyDe, $newImg, $IMG) {
                                 $all = load_news($JSON);
                                 foreach ($all as &$it) {
                                     if (($it['id'] ?? '') === $id) {
@@ -362,6 +364,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                                             $it['link'] = $link;
                                             if ($title !== '') { $it['title'] = $title; $it['alt'] = $title; }
                                             $it['text'] = $body;
+                                            if ($label !== '') { $it['label'] = $label; } else { unset($it['label']); }
                                         } else {
                                             $it['link'] = $link;
                                             if ($alt !== '') { $it['alt'] = $alt; }
@@ -646,6 +649,9 @@ unset P H</pre>
             <input type="text" name="title" maxlength="200" value="<?= e((string)($it['title'] ?? '')) ?>">
             <label>Text</label>
             <textarea name="body" rows="5" maxlength="20000"><?= e((string)($it['text'] ?? '')) ?></textarea>
+            <label>Name auf dem Foto (optional)</label>
+            <input type="text" name="label" maxlength="80" value="<?= e((string)($it['label'] ?? '')) ?>" placeholder="z. B. Johannes Pierre | Bettac">
+            <div class="hint">Erscheint groß und weiß oben im Bild. Mit „|“ trennen Sie die zwei Zeilen. Leer lassen = kein Name im Bild.</div>
             <label>Link</label>
             <input type="url" name="link" value="<?= e((string)($it['link'] ?? '')) ?>" placeholder="https://…">
             <?php else: ?>
