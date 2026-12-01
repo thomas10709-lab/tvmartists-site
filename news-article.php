@@ -122,7 +122,7 @@ if ($it) {
         .article-img { display: block; width: 100%; height: auto; border-radius: 8px; margin: 0 0 18px; }
         .article-date { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #cfe3f5; margin: 0 0 22px; }
         h1 { font-weight: 500; font-size: clamp(26px, 4.6vw, 38px); line-height: 1.25; margin: 0 0 24px; }
-        .article-text { font-size: 17px; font-weight: 300; line-height: 1.75; letter-spacing: 0.01em; }
+        .article-text { font-size: 17px; font-weight: 400; line-height: 1.75; letter-spacing: 0.01em; }
         .article-text p { margin: 0 0 1.1em; white-space: pre-line; }
         @media (max-width: 600px) {
             /* Namenszeile am Handy so klein, dass sie in eine Zeile passt */
