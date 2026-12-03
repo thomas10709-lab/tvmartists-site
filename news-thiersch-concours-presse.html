@@ -38,6 +38,12 @@
         .article-date { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #cfe3f5; margin: 0 0 22px; }
         h1 { font-weight: 500; font-size: clamp(26px, 4.6vw, 38px); line-height: 1.25; margin: 0 0 24px; }
         .article-text { font-size: 17px; font-weight: 400; line-height: 1.75; letter-spacing: 0.01em; }
+        .top-row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 26px; }
+        .top-row .back-link { margin-bottom: 0; }
+        .lang-switch { display: flex; gap: 14px; }
+        .lang-switch button { background: none; border: 0; padding: 0; color: #cfe3f5; font: inherit; font-size: 14px; letter-spacing: 0.06em; cursor: pointer; opacity: 0.7; }
+        .lang-switch button[aria-pressed="true"] { opacity: 1; text-decoration: underline; text-underline-offset: 4px; }
+        .lang-switch button:hover { opacity: 1; }
         .pdf-link { display: block; margin: 0 0 18px; line-height: 0; }
         .pdf-img { display: block; width: 100%; height: auto; border-radius: 6px; }
         .article-text h2 { font-weight: 500; font-size: 22px; line-height: 1.3; margin: 1.8em 0 0.8em; }
@@ -63,40 +69,79 @@
 </head>
 <body>
     <main class="article-page">
-        <a class="back-link" href="mats-thiersch.html">&larr; Mats Thiersch</a>
+        <div class="top-row"><a class="back-link" href="mats-thiersch.html">&larr; Mats Thiersch</a>
+        <div class="lang-switch" role="group" aria-label="Sprache / Language / Langue"><button type="button" data-l="de" aria-pressed="true">DE</button><button type="button" data-l="en" aria-pressed="false">EN</button><button type="button" data-l="fr" aria-pressed="false">FR</button></div></div>
         <article>
-            <h1>Concours de Genève 2026: Mats Thiersch in der internationalen Presse</h1>
+            <h1 data-i18n="h1">Concours de Genève 2026: Mats Thiersch in der internationalen Presse</h1>
             <figure class="article-fig">
             <picture>
                 <source type="image/webp" srcset="images/cdg2026/press-1.webp">
                 <img class="article-img" src="images/cdg2026/press-1.jpg" alt="Concours de Genève International Music Competition 2026 – Press highlights" width="1800" height="1012">
             </picture>
             </figure>
-            <p class="article-date"><time datetime="2026-12-03">3. Dezember 2026</time></p>
+            <p class="article-date"><time datetime="2026-12-03" data-i18n="date">3. Dezember 2026</time></p>
             <div class="article-text">
-                <p>Mats Thiersch (23) hat am 13. November 2026 den 1. Preis im Dirigierwettbewerb des 80. Concours de Genève gewonnen. Die Presse hat darüber international berichtet. Hier stehen die Stimmen zu Mats Thiersch im Original, danach die Pressebilanz des Wettbewerbs.</p>
-                <h2>Neue Zürcher Zeitung, 19. November 2026</h2>
+                <p data-i18n="intro">Mats Thiersch (23) hat am 13. November 2026 den 1. Preis im Dirigierwettbewerb des 80. Concours de Genève gewonnen. Die Presse hat darüber international berichtet. Hier stehen die Stimmen zu Mats Thiersch im Original, danach die Pressebilanz des Wettbewerbs.</p>
+                <h2 data-i18n="h_nzz">Neue Zürcher Zeitung, 19. November 2026</h2>
                 <p><span lang="de">„Mats Thiersch strahlt Besonnenheit aus. Baut Spannung auf. Ist mitten in der Musik, steht nicht vor oder über dem Orchester. Ein gewaltiger Jubel bricht aus, als er die Arme sinken lässt.“</span> (Eleonore Büning)</p>
-                <h2>Le Figaro, 16. November 2026</h2>
+                <h2 data-i18n="h_fig">Le Figaro, 16. November 2026</h2>
                 <p><span lang="fr">„On a rarement eu un tel sentiment d’évidence. Si Mats Thiersch n’avait pas gagné le concours de direction d’orchestre de Genève, on aurait fait un scandale! Car le jeune Allemand de 23 ans, élève d’Alain Altinoglu au Conservatoire de Paris et assistant de Kirill Petrenko au Philharmonique de Berlin, a des qualités d’autant plus exceptionnelles qu’elles s’expriment sans la moindre ostentation. Naturel et simplicité sont ses boussoles. Cela vaut pour le geste, souple et fluide, comme pour la vision musicale, vivante et cohérente, et le rapport à l’orchestre, convivial tout en sachant ce qu’il veut. Il ne donne jamais l’impression de passer un concours mais de faire de la musique : on assiste à un concert, non à une finale de compétition.“</span> (Christian Merlin)</p>
                 <p><span lang="fr">„Puis voici Mats Thiersch, et le même orchestre, qu’on avait connu successivement éteint puis costaud, devient transparent, aéré. On entend des plans sonores, des articulations variées et une dramaturgie pensée en fonction de l’apothéose finale.“</span> (Christian Merlin)</p>
                 <p><span lang="fr">„Dès lors, Thiersch, qui avait tiré au sort l’œuvre la plus difficile, Don Juan de Strauss, avec sa fin en queue de poisson qui décourage les applaudissements, aura su nous prendre par la main et raconter une histoire en musique. Au vu du parcours, le premier prix s’imposait.“</span> (Christian Merlin)</p>
-                <h2>Le Monde, 17. November 2026</h2>
+                <h2 data-i18n="h_mon">Le Monde, 17. November 2026</h2>
                 <p><span lang="fr">„Le concours international de Genève, qui a mis au programme la direction d’orchestre, a consacré Mats Thiersch.“</span> (Gaëlle Dupont)</p>
                 <p><span lang="fr">„Après la mort de [Herbert von] Karajan [en 1989], les choses ont changé, enchaîne Mats Thiersch. La figure du chef s’est démystifiée. Nous ne sommes pas des génies. Nous sommes des êtres humains comme les autres ; notre fonction est simplement différente. D’autant que les orchestres aujourd’hui sont excellents, et de plus en plus.“</span> (Mats Thiersch)</p>
-                <h2>Die Pressebilanz</h2>
-                <p>Die Pressebilanz des Concours de Genève (Seiten 2 bis 6 des PDF). Ein Klick auf eine Seite lädt das <a href="CDG_2026_press_highlights.pdf" download>PDF im Original</a> herunter.</p>
+                <h2 data-i18n="h_bil">Die Pressebilanz</h2>
+                <p data-i18n="bil1">Die Pressebilanz des Concours de Genève (Seiten 2 bis 6 des PDF). Ein Klick auf eine Seite lädt das <a href="CDG_2026_press_highlights.pdf" download>PDF im Original</a> herunter.</p>
                 <a class="pdf-link" href="CDG_2026_press_highlights.pdf" download title="PDF im Original herunterladen"><picture><source type="image/webp" srcset="images/cdg2026/press-2.webp"><img class="pdf-img" src="images/cdg2026/press-2.jpg" alt="Press highlights des Concours de Genève 2026, Seite 2" width="1800" height="1012" loading="lazy"></picture></a>
                 <a class="pdf-link" href="CDG_2026_press_highlights.pdf" download title="PDF im Original herunterladen"><picture><source type="image/webp" srcset="images/cdg2026/press-3.webp"><img class="pdf-img" src="images/cdg2026/press-3.jpg" alt="Press highlights des Concours de Genève 2026, Seite 3" width="1800" height="1012" loading="lazy"></picture></a>
                 <a class="pdf-link" href="CDG_2026_press_highlights.pdf" download title="PDF im Original herunterladen"><picture><source type="image/webp" srcset="images/cdg2026/press-4.webp"><img class="pdf-img" src="images/cdg2026/press-4.jpg" alt="Press highlights des Concours de Genève 2026, Seite 4" width="1800" height="1012" loading="lazy"></picture></a>
                 <a class="pdf-link" href="CDG_2026_press_highlights.pdf" download title="PDF im Original herunterladen"><picture><source type="image/webp" srcset="images/cdg2026/press-5.webp"><img class="pdf-img" src="images/cdg2026/press-5.jpg" alt="Press highlights des Concours de Genève 2026, Seite 5" width="1800" height="1012" loading="lazy"></picture></a>
                 <a class="pdf-link" href="CDG_2026_press_highlights.pdf" download title="PDF im Original herunterladen"><picture><source type="image/webp" srcset="images/cdg2026/press-6.webp"><img class="pdf-img" src="images/cdg2026/press-6.jpg" alt="Press highlights des Concours de Genève 2026, Seite 6" width="1800" height="1012" loading="lazy"></picture></a>
-                <p><a href="CDG_2026_press_highlights.pdf" download>PDF herunterladen: Concours de Genève International Music Competition 2026 – Press highlights</a></p>
-                <p>Mehr über Mats Thiersch: <a href="mats-thiersch.html">Mats Thiersch</a></p>
-                <p>Kontakt: Thomas Voigt, TVM artists, <a href="mailto:thomas@tvmartists.com">thomas@tvmartists.com</a></p>
+                <p data-i18n="bil2"><a href="CDG_2026_press_highlights.pdf" download>PDF herunterladen: Concours de Genève International Music Competition 2026 – Press highlights</a></p>
+                <p data-i18n="more">Mehr über Mats Thiersch: <a href="mats-thiersch.html">Mats Thiersch</a></p>
+                <p data-i18n="contact">Kontakt: Thomas Voigt, TVM artists, <a href="mailto:thomas@tvmartists.com">thomas@tvmartists.com</a></p>
             </div>
         </article>
     </main>
+    <script>
+    (function () {
+        var T = {"en": {"h1": "Concours de Genève 2026: Mats Thiersch in the international press", "date": "3 December 2026", "intro": "Mats Thiersch (23) won First Prize in the conducting competition of the 80th Concours de Genève on 13 November 2026. The press reported on it internationally. Below are the voices on Mats Thiersch in the original language, followed by the competition’s press summary.", "h_nzz": "Neue Zürcher Zeitung, 19 November 2026", "h_fig": "Le Figaro, 16 November 2026", "h_mon": "Le Monde, 17 November 2026", "h_bil": "Press summary", "bil1": "The press summary of the Concours de Genève (pages 2 to 6 of the PDF). Click a page to download the <a href=\"CDG_2026_press_highlights.pdf\" download>original PDF</a>.", "bil2": "<a href=\"CDG_2026_press_highlights.pdf\" download>Download the PDF: Concours de Genève International Music Competition 2026 – Press highlights</a>", "more": "More about Mats Thiersch: <a href=\"mats-thiersch.html\">Mats Thiersch</a>", "contact": "Contact: Thomas Voigt, TVM artists, <a href=\"mailto:thomas@tvmartists.com\">thomas@tvmartists.com</a>"}, "fr": {"h1": "Concours de Genève 2026 : Mats Thiersch dans la presse internationale", "date": "3 décembre 2026", "intro": "Mats Thiersch (23 ans) a remporté le 13 novembre 2026 le Premier Prix du concours de direction d’orchestre du 80e Concours de Genève. La presse en a rendu compte à l’échelle internationale. Voici les voix consacrées à Mats Thiersch dans leur langue d’origine, suivies du bilan de presse du concours.", "h_nzz": "Neue Zürcher Zeitung, 19 novembre 2026", "h_fig": "Le Figaro, 16 novembre 2026", "h_mon": "Le Monde, 17 novembre 2026", "h_bil": "Bilan de presse", "bil1": "Le bilan de presse du Concours de Genève (pages 2 à 6 du PDF). Un clic sur une page télécharge le <a href=\"CDG_2026_press_highlights.pdf\" download>PDF original</a>.", "bil2": "<a href=\"CDG_2026_press_highlights.pdf\" download>Télécharger le PDF : Concours de Genève International Music Competition 2026 – Press highlights</a>", "more": "En savoir plus sur Mats Thiersch : <a href=\"mats-thiersch.html\">Mats Thiersch</a>", "contact": "Contact : Thomas Voigt, TVM artists, <a href=\"mailto:thomas@tvmartists.com\">thomas@tvmartists.com</a>"}};
+        var TITLES = {"de": "Concours de Genève 2026: Mats Thiersch in der internationalen Presse | TVM artists", "en": "Concours de Genève 2026: Mats Thiersch in the international press | TVM artists", "fr": "Concours de Genève 2026 : Mats Thiersch dans la presse internationale | TVM artists"};
+        var LANGS = ['de', 'en', 'fr'];
+        function pick() {
+            try {
+                var q = new URLSearchParams(location.search).get('lang');
+                if (q && LANGS.indexOf(q.toLowerCase()) >= 0) return q.toLowerCase();
+                var stored = null; try { stored = localStorage.getItem('tvm-news-lang'); } catch (e) {}
+                if (stored && LANGS.indexOf(stored) >= 0) return stored;
+                var list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'de'];
+                for (var i = 0; i < list.length; i++) {
+                    var l = String(list[i]).toLowerCase().slice(0, 2);
+                    if (LANGS.indexOf(l) >= 0) return l;
+                }
+                return 'en';   // andere Sprachen: Englisch
+            } catch (e) { return 'de'; }
+        }
+        var DE = {};
+        document.querySelectorAll('[data-i18n]').forEach(function (el) { DE[el.getAttribute('data-i18n')] = el.innerHTML; });
+        DE.__title = document.title;
+        function apply(lang, remember) {
+            document.documentElement.lang = lang;
+            document.querySelectorAll('[data-i18n]').forEach(function (el) {
+                var k = el.getAttribute('data-i18n');
+                var v = lang === 'de' ? DE[k] : (T[lang] && T[lang][k]);
+                if (v != null) el.innerHTML = v;
+            });
+            document.title = lang === 'de' ? DE.__title : TITLES[lang];
+            document.querySelectorAll('.lang-switch button').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-l') === lang ? 'true' : 'false'); });
+            if (remember) { try { localStorage.setItem('tvm-news-lang', lang); } catch (e) {} }
+        }
+        document.querySelectorAll('.lang-switch button').forEach(function (b) { b.addEventListener('click', function () { apply(b.getAttribute('data-l'), true); }); });
+        apply(pick(), false);
+    })();
+    </script>
+
     <footer class="site-footer">
         <div class="footer-rule"></div>
         <a href="https://www.instagram.com/tvm.artists" class="footer-insta" target="_blank" rel="noopener" aria-label="TVM artists auf Instagram">
