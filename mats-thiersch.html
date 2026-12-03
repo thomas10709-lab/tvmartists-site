@@ -407,7 +407,8 @@
             /* Handy: Zitat in weißer Schrift zentriert im unteren Bereich des Fotos (Foto und Zitat teilen sich die erste Gitterzeile, der Name steht darunter) */
             .artist-hero { display: grid; }
             .artist-hero picture { grid-area: 1 / 1; }
-            .hero-quote .src { display: inline; margin-top: 0; white-space: normal; }
+            .hero-quote .s { display: block; }
+            .hero-quote .src { display: block; margin-top: .5em; white-space: normal; }
             .hero-quote .d { display: none; }
             .hero-quote .m { display: inline; }
             .artist-hero .hero-quote { grid-area: 1 / 1; align-self: end; position: static; width: auto; margin: 0; padding: 0 24px 22px 24px; text-align: center; font-size: 15px; line-height: 1.5; color: #ffffff; text-shadow: 0 1px 14px rgba(0, 0, 0, .65); z-index: 2; }
@@ -669,7 +670,7 @@
             <img src="images/thiersch-hero-1920.jpg" alt="Mats Thiersch" width="1920" height="1080" loading="eager">
         </picture>
         <h1 class="hero-name">Mats Thiersch</h1>
-        <p class="hero-quote"><span class="q" data-q="de" lang="de">„Mats Thiersch strahlt Besonnenheit aus. Baut Spannung auf. Ist mitten in der Musik, steht nicht vor oder über dem Orchester. Ein gewaltiger Jubel bricht aus, als er die Arme sinken lässt.“ <span class="src">(Neue Zürcher Zeitung<span class="d">, </span><br class="m">Eleonore Büning)</span></span><span class="q" data-q="en" lang="en">“Mats Thiersch radiates composure. He builds tension. He is in the middle of the music, not standing in front of or above the orchestra. Tremendous cheering erupts as he lowers his arms.” <span class="src">(Neue Zürcher Zeitung<span class="d">, </span><br class="m">Eleonore Büning)</span></span><span class="q" data-q="fr" lang="fr">«&nbsp;Mats Thiersch dégage une grande sérénité. Il fait monter la tension. Il est au cœur de la musique, ne se tient ni devant ni au-dessus de l’orchestre. Un immense tonnerre d’applaudissements éclate lorsqu’il laisse retomber les bras.&nbsp;» <span class="src">(Neue Zürcher Zeitung<span class="d">, </span><br class="m">Eleonore Büning)</span></span></p>
+        <p class="hero-quote"><span class="q" data-q="de" lang="de"><span class="s">„Mats Thiersch strahlt Besonnenheit aus.</span> <span class="s">Baut Spannung auf.</span> <span class="s">Ist mitten in der Musik, steht nicht vor oder über dem Orchester.</span> <span class="s">Ein gewaltiger Jubel bricht aus, als er die Arme sinken lässt.“</span> <span class="src">(Neue Zürcher Zeitung<span class="d">, </span><br class="m">Eleonore Büning)</span></span><span class="q" data-q="en" lang="en"><span class="s">“Mats Thiersch radiates composure.</span> <span class="s">He builds tension.</span> <span class="s">He is in the middle of the music, not standing in front of or above the orchestra.</span> <span class="s">Tremendous cheering erupts as he lowers his arms.”</span> <span class="src">(Neue Zürcher Zeitung<span class="d">, </span><br class="m">Eleonore Büning)</span></span><span class="q" data-q="fr" lang="fr"><span class="s">«&nbsp;Mats Thiersch dégage une grande sérénité.</span> <span class="s">Il fait monter la tension.</span> <span class="s">Il est au cœur de la musique, ne se tient ni devant ni au-dessus de l’orchestre.</span> <span class="s">Un immense tonnerre d’applaudissements éclate lorsqu’il laisse retomber les bras.&nbsp;»</span> <span class="src">(Neue Zürcher Zeitung<span class="d">, </span><br class="m">Eleonore Büning)</span></span></p>
     </div>
 
     <main class="artist-page">
