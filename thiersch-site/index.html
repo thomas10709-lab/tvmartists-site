@@ -52,7 +52,7 @@
         /* Pressezitat direkt unter dem Namen im Titelbild (Desktop: Name steckt im Foto, Lage aus der Skalierung von background-size: cover; Foto 1920x1080, Name beginnt bei x 332, endet bei y 585) */
         .hero-quote { --s: max(calc(100vw / 1920), calc(100svh / 1080)); position: absolute; z-index: 2; margin: 0; text-align: left; font-family: 'Source Serif 4', Georgia, serif; font-style: italic; font-weight: 400; color: #0b0e13; font-size: clamp(13px, 1.25vw, 19px); line-height: 1.4; width: calc(var(--s) * 476); left: calc(50% - var(--s) * 960 + var(--s) * 410); top: calc(50% - var(--s) * 540 + var(--s) * 604 + 2cm); }
         .hero-quote .q { display: none; }
-        html[data-lang="de"] .hero-quote .q[data-q="de"], html[data-lang="fr"] .hero-quote .q[data-q="fr"], html[data-lang="en"] .hero-quote .q[data-q="en"], html[data-lang="ja"] .hero-quote .q[data-q="en"], html[data-lang="ko"] .hero-quote .q[data-q="en"] { display: inline; }
+        html[data-qlang="de"] .hero-quote .q[data-q="de"], html[data-qlang="fr"] .hero-quote .q[data-q="fr"], html[data-qlang="en"] .hero-quote .q[data-q="en"], html[data-qlang="ja"] .hero-quote .q[data-q="en"], html[data-qlang="ko"] .hero-quote .q[data-q="en"] { display: inline; }
         .hero-quote .src { font-style: italic; }
         .hero h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; /* Desktop: Name steht im Foto; h1 bleibt fuer Suchmaschinen/Screenreader */ margin: 0 0 14vh 18%; font-family: 'Source Serif 4', Georgia, serif; font-weight: 300; font-size: clamp(50px, 7vw, 120px); line-height: 1.05; letter-spacing: .01em; color: #fff; text-shadow: 0 2px 24px rgba(0, 0, 0, .35); }
 
@@ -203,6 +203,10 @@
         L = L || 'en';
         document.documentElement.setAttribute('data-lang', L);
         document.documentElement.setAttribute('lang', L);
+        // Sprache des Titelbild-Zitats: nur die Browsersprache (de, fr; alle anderen, auch ja/ko, Englisch); der Umschalter der Bio aendert sie nicht
+        var Q = 'en', bl = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'en'];
+        for (var j = 0; j < bl.length; j++) { var q = String(bl[j]).slice(0, 2).toLowerCase(); if (q === 'de' || q === 'fr' || q === 'en') { Q = q; break; } if (q === 'ja' || q === 'ko') { break; } }
+        document.documentElement.setAttribute('data-qlang', Q);
     })();
     </script>
 </head>
