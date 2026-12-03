@@ -144,6 +144,8 @@
             h2.title { font-size: 26px; font-weight: 400; margin-bottom: 34px; }
             /* Hamburger-Menue */
             .site-nav { padding: 0 18px; }
+            .hero-quote .s { display: block; text-wrap: balance; }
+            .hero-quote .src { display: block; margin-top: .35em; }
             .site-nav .ig-side { display: none; }
             .site-nav .ig-li { display: block; }
             .site-nav .burger { display: block; }
@@ -164,8 +166,8 @@
             .site-nav.solid { height: 54px; }
             /* Titelbild: dasselbe Foto wie am Desktop, Mats in der Mitte; Name in zwei Zeilen rechts */
             .hero { background-image: url('images/hero-mobile.jpg?v=3'); background-position: center top; }
-            .hero h1 { position: absolute; left: 55%; top: 60%; width: auto; height: auto; overflow: visible; clip: auto; white-space: normal; margin: 0; text-align: left; font-family: 'Jost', 'Futura', 'Century Gothic', sans-serif; font-size: clamp(26px, 7.8vw, 32px); font-weight: 400; letter-spacing: .02em; line-height: 1.12; }
-            .hero-quote { left: 55%; top: calc(60% + clamp(26px, 7.8vw, 32px) * 2.4 + 20px); right: 16px; width: auto; color: #fff; font-size: 13px; font-weight: 300; line-height: 1.35; text-shadow: 0 1px 12px rgba(0,0,0,.5); }
+            .hero h1 { position: absolute; left: calc(55% - 2mm); top: 60%; width: auto; height: auto; overflow: visible; clip: auto; white-space: normal; margin: 0; text-align: left; font-family: 'Jost', 'Futura', 'Century Gothic', sans-serif; font-size: clamp(26px, 7.8vw, 32px); font-weight: 400; letter-spacing: .02em; line-height: 1.12; }
+            .hero-quote { left: calc(55% - 2mm); top: calc(60% + clamp(26px, 7.8vw, 32px) * 2.4 + 20px); right: 16px; width: auto; color: #fff; font-size: 13px; font-weight: 300; line-height: 1.35; text-shadow: 0 1px 12px rgba(0,0,0,.5); }
             @media (max-height: 700px) { .hero h1 { top: 50%; } .hero-quote { top: calc(50% + clamp(26px, 7.8vw, 32px) * 2.4 + 14px); } }
             .about { padding: 40px 20px 14px; }
             .about { font-size: 19px; } /* Bio am Handy 19 px, wie die Termine */
@@ -233,7 +235,7 @@
 <header class="hero" id="top">
     <!-- Titelfoto: images/hero.jpg (Desktop) und images/hero-mobile.jpg (Handy) – VORLAEUFIGE Fotos, durch die Originale gleichen Namens ersetzen -->
     <h1>Mats <br>Thiersch</h1>
-    <p class="hero-quote"><span class="q" data-q="de" lang="de">„Mats Thiersch strahlt Besonnenheit aus. Baut Spannung auf. Ist mitten in der Musik, steht nicht vor oder über dem Orchester. Ein gewaltiger Jubel bricht aus, als er die Arme sinken lässt.“ <span class="src">(Eleonore Büning, Neue Zürcher Zeitung)</span></span><span class="q" data-q="en" lang="en">“Mats Thiersch radiates composure. He builds tension. He is in the middle of the music, not standing in front of or above the orchestra. Tremendous cheering erupts as he lowers his arms.” <span class="src">(Eleonore Büning, Neue Zürcher Zeitung)</span></span><span class="q" data-q="fr" lang="fr">«&nbsp;Mats Thiersch dégage une grande sérénité. Il fait monter la tension. Il est au cœur de la musique, ne se tient ni devant ni au-dessus de l’orchestre. Un immense tonnerre d’applaudissements éclate lorsqu’il laisse retomber les bras.&nbsp;» <span class="src">(Eleonore Büning, Neue Zürcher Zeitung)</span></span></p>
+    <p class="hero-quote"><span class="q" data-q="de" lang="de"><span class="s">„Mats Thiersch strahlt Besonnenheit aus. </span><span class="s">Baut Spannung auf. </span><span class="s">Ist mitten in der Musik, steht nicht vor oder über dem Orchester. </span><span class="s">Ein gewaltiger Jubel bricht aus, als er die Arme sinken lässt.“ </span><span class="src">(Eleonore Büning, Neue Zürcher Zeitung)</span></span><span class="q" data-q="en" lang="en"><span class="s">“Mats Thiersch radiates composure. </span><span class="s">He builds tension. </span><span class="s">He is in the middle of the music, not standing in front of or above the orchestra. </span><span class="s">Tremendous cheering erupts as he lowers his arms.” </span><span class="src">(Eleonore Büning, Neue Zürcher Zeitung)</span></span><span class="q" data-q="fr" lang="fr"><span class="s">«&nbsp;Mats Thiersch dégage une grande sérénité. </span><span class="s">Il fait monter la tension. </span><span class="s">Il est au cœur de la musique, ne se tient ni devant ni au-dessus de l’orchestre. </span><span class="s">Un immense tonnerre d’applaudissements éclate lorsqu’il laisse retomber les bras.&nbsp;» </span><span class="src">(Eleonore Büning, Neue Zürcher Zeitung)</span></span></p>
 </header>
 
 <main>
