@@ -402,7 +402,11 @@
                 margin: 10px 0 40px 0;
             }
             .artist-hero img { object-fit: contain; }
-            .artist-hero .hero-quote { position: static; width: auto; margin: 0; padding: 4px 22px 14px 22px; text-align: left; font-size: 15px; line-height: 1.5; color: #ffffff; }
+            /* Handy: Zitat in weißer Schrift zentriert im unteren Bereich des Fotos (Foto und Zitat teilen sich die erste Gitterzeile, der Name steht darunter) */
+            .artist-hero { display: grid; }
+            .artist-hero picture { grid-area: 1 / 1; }
+            .artist-hero .hero-quote { grid-area: 1 / 1; align-self: end; position: static; width: auto; margin: 0; padding: 0 24px 22px 24px; text-align: center; font-size: 15px; line-height: 1.5; color: #ffffff; text-shadow: 0 1px 14px rgba(0, 0, 0, .65); z-index: 2; }
+            .artist-hero .hero-name { grid-row: 2; }
             /* Handy: Name als Text unter dem Foto auf der blauen Fläche */
             .artist-hero::after { display: none; }
             .artist-hero .hero-name,
