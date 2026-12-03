@@ -818,7 +818,7 @@
                         header.style.transition = "";
                         header.style.transform = "";
                         if (menuOpen || y < lastY - 2) { revealed = true; show(); }
-                        else if (y > lastY + 1) { revealed = false; hide(); }
+                        else if (!revealed || y > lastY + 1) { revealed = false; hide(); }
                     }
                     lastY = y;
                     ticking = false;
