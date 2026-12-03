@@ -49,6 +49,9 @@
         /* ---- Titelbild ---- */
         .hero { position: relative; min-height: 100vh; min-height: 100svh; background: #0b0e13 url('images/hero.jpg') center / cover no-repeat; display: flex; align-items: flex-end; }
         .hero picture, .hero img { display: none; }
+        /* Pressezitat direkt unter dem Namen im Titelbild (Desktop: Name steckt im Foto, Lage aus der Skalierung von background-size: cover; Foto 1920x1080, Name beginnt bei x 332, endet bei y 585) */
+        .hero-quote { --s: max(calc(100vw / 1920), calc(100svh / 1080)); position: absolute; z-index: 2; margin: 0; text-align: left; font-family: 'Source Serif 4', Georgia, serif; font-style: italic; font-weight: 400; color: #0b0e13; font-size: clamp(13px, 1.25vw, 19px); line-height: 1.4; width: calc(var(--s) * 560); left: calc(50% - var(--s) * 960 + var(--s) * 332); top: calc(50% - var(--s) * 540 + var(--s) * 604); }
+        .hero-quote .src { font-style: italic; }
         .hero h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; /* Desktop: Name steht im Foto; h1 bleibt fuer Suchmaschinen/Screenreader */ margin: 0 0 14vh 18%; font-family: 'Source Serif 4', Georgia, serif; font-weight: 300; font-size: clamp(50px, 7vw, 120px); line-height: 1.05; letter-spacing: .01em; color: #fff; text-shadow: 0 2px 24px rgba(0, 0, 0, .35); }
 
         /* ---- About ---- */
@@ -154,6 +157,8 @@
             /* Titelbild: dasselbe Foto wie am Desktop, Mats in der Mitte; Name in zwei Zeilen rechts */
             .hero { background-image: url('images/hero-mobile.jpg?v=3'); background-position: center top; }
             .hero h1 { position: absolute; left: 55%; top: 66%; width: auto; height: auto; overflow: visible; clip: auto; white-space: normal; margin: 0; text-align: left; font-family: 'Jost', 'Futura', 'Century Gothic', sans-serif; font-size: clamp(26px, 7.8vw, 32px); font-weight: 400; letter-spacing: .02em; line-height: 1.12; }
+            .hero-quote { left: 55%; top: calc(66% + clamp(26px, 7.8vw, 32px) * 2.4); right: 16px; width: auto; color: #fff; font-size: 13px; line-height: 1.35; text-shadow: 0 1px 12px rgba(0,0,0,.5); }
+            @media (max-height: 700px) { .hero h1 { top: 50%; } .hero-quote { top: calc(50% + clamp(26px, 7.8vw, 32px) * 2.4); } }
             .about { padding: 40px 20px 14px; }
             .about { font-size: 19px; } /* Bio am Handy 19 px, wie die Termine */
             .about { scroll-margin-top: 44px; } /* Menueleiste 54 px, Sprachleiste liegt 22 px unter dem Abschnittsanfang */
@@ -215,6 +220,7 @@
 <header class="hero" id="top">
     <!-- Titelfoto: images/hero.jpg (Desktop) und images/hero-mobile.jpg (Handy) – VORLAEUFIGE Fotos, durch die Originale gleichen Namens ersetzen -->
     <h1>Mats <br>Thiersch</h1>
+    <p class="hero-quote" lang="de">„Mats Thiersch strahlt Besonnenheit aus. Baut Spannung auf. Ist mitten in der Musik, steht nicht vor oder über dem Orchester. Ein gewaltiger Jubel bricht aus, als er die Arme sinken lässt.“ <span class="src">(Eleonore Büning, Neue Zürcher Zeitung)</span></p>
 </header>
 
 <main>
