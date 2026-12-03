@@ -45,3 +45,4 @@ Pflege: Bei jeder abgeschlossenen Änderung im selben Pull Request anpassen. Nur
 - Kalender: Google Sheet → Apps Script (`doGet`) → Blöcke `###EVENT###…`; `termine.php?a=<Schlüssel>` als Cache.
 - Mehrsprachige Bio (Mats): `html[data-lang]`, EN | DE | FR | 日本語, Erkennung `?lang=` → `localStorage` → Browsersprache.
 - Hintergrundfarbe Künstlerseiten `#17355E`; Startseite pulsiert zwischen `#17355E` und `#5A94C8`.
+- **Zitat-Quelle Desktop (03.12.2026):** Unter dem NZZ-Zitat (matsthiersch.com `thiersch-site/index.html`, tvmartists.com `mats-thiersch.html`) steht die Quelle am Desktop in einer neuen Zeile ohne Umbruch: „(Neue Zürcher Zeitung, Eleonore Büning)“; am Handy zweizeilig „(Neue Zürcher Zeitung“ / „Eleonore Büning)“.
