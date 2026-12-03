@@ -195,5 +195,6 @@ if ($it) {
         <a href="https://tvmartists.com/" class="footer-logo-link" aria-label="TVM artists"><img src="images/footer-logo.png" alt="TVM artists" class="footer-logo" loading="lazy"></a>
         <p class="footer-copy">&copy; <?= date('Y') ?> TVM artists &ndash; <a href="imprint.html"><?= tvm_e($T['imprint']) ?></a> &ndash; <a href="imprint.html#cookies"><?= tvm_e($T['cookies']) ?></a></p>
     </footer>
+<script src="to-top.js?v=1" defer></script>
 </body>
 </html>
