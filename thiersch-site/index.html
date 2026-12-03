@@ -41,6 +41,10 @@
         .site-nav a:hover { opacity: .75; }
         .site-nav .burger { display: none; }
         .site-nav .ig { display: block; line-height: 0; }
+        .site-nav .ig-li { display: none; }
+        /* Instagram-Symbol allein am rechten Seitenrand (Desktop), auf Hoehe der Menuezeile */
+        .site-nav .ig-side { position: absolute; right: clamp(24px, 5vw, 72px); top: 48px; color: #fff; transition: top .3s, color .3s; }
+        .site-nav.solid .ig-side { top: 20px; color: #000; }
         .site-nav .ig svg { width: 22px; height: 22px; fill: currentColor; display: block; }
         .site-nav.solid { background: rgba(239, 243, 245, .96); box-shadow: 0 1px 0 rgba(0, 0, 0, .08); }
         .site-nav.solid ul { height: 62px; }
@@ -140,6 +144,8 @@
             h2.title { font-size: 26px; font-weight: 400; margin-bottom: 34px; }
             /* Hamburger-Menue */
             .site-nav { padding: 0 18px; }
+            .site-nav .ig-side { display: none; }
+            .site-nav .ig-li { display: block; }
             .site-nav .burger { display: block; }
             .site-nav ul, .site-nav.solid ul { position: fixed; z-index: 25; top: 0; left: 0; right: 0; bottom: 0; height: auto; background: rgba(9, 11, 14, .97); flex-direction: column; justify-content: center; align-items: center; gap: 30px; display: none; }
             .site-nav.open ul { display: flex; }
@@ -215,12 +221,13 @@
 <nav class="site-nav" id="nav" aria-label="Main">
     <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
     <ul id="menu">
-        <li><a class="ig" href="https://www.instagram.com/mats.thiersch/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7zm5 3.5A4.5 4.5 0 1 1 7.5 12 4.5 4.5 0 0 1 12 7.5zm0 2A2.5 2.5 0 1 0 14.5 12 2.5 2.5 0 0 0 12 9.5zM17.2 5.8a1.1 1.1 0 1 1-1.1 1.1 1.1 1.1 0 0 1 1.1-1.1z"/></svg></a></li>
+        <li class="ig-li"><a class="ig" href="https://www.instagram.com/mats.thiersch/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7zm5 3.5A4.5 4.5 0 1 1 7.5 12 4.5 4.5 0 0 1 12 7.5zm0 2A2.5 2.5 0 1 0 14.5 12 2.5 2.5 0 0 0 12 9.5zM17.2 5.8a1.1 1.1 0 1 1-1.1 1.1 1.1 1.1 0 0 1 1.1-1.1z"/></svg></a></li>
         <li><a href="#about">About</a></li>
         <li><a href="#calendar">Calendar</a></li>
         <li><a href="#media">Media</a></li>
         <li><a href="#contact">Contact</a></li>
     </ul>
+    <a class="ig ig-side" href="https://www.instagram.com/mats.thiersch/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7zm5 3.5A4.5 4.5 0 1 1 7.5 12 4.5 4.5 0 0 1 12 7.5zm0 2A2.5 2.5 0 1 0 14.5 12 2.5 2.5 0 0 0 12 9.5zM17.2 5.8a1.1 1.1 0 1 1-1.1 1.1 1.1 1.1 0 0 1 1.1-1.1z"/></svg></a>
 </nav>
 
 <header class="hero" id="top">
