@@ -173,6 +173,10 @@
             white-space: nowrap;
             border: 0;
         }
+        /* Pressezitat (NZZ) unter dem Namen im Titelbild. Desktop: Name steckt im Foto (1920x1080: Name von x 332 bis 892, Unterkante y 585); Zitat beginnt unter dem "a" von Mats (x 410), 476 Foto-Pixel breit, 2 cm tiefer. Handy: unter dem Namen auf der blauen Fläche */
+        .hero-quote { position: absolute; z-index: 2; margin: 0; left: 21.35%; width: 24.8%; top: calc(55.93% + 2cm); text-align: left; font-family: 'Raleway', sans-serif; font-style: italic; font-weight: 400; font-size: clamp(13px, 1.25vw, 19px); line-height: 1.4; color: #0b0e13; }
+        .hero-quote .q { display: none; }
+        html[data-qlang="de"] .hero-quote .q[data-q="de"], html[data-qlang="fr"] .hero-quote .q[data-q="fr"], html[data-qlang="en"] .hero-quote .q[data-q="en"] { display: inline; }
         .artist-hero img {
             width: 100%;
             height: auto;
@@ -398,6 +402,7 @@
                 margin: 10px 0 40px 0;
             }
             .artist-hero img { object-fit: contain; }
+            .artist-hero .hero-quote { position: static; width: auto; margin: 0; padding: 4px 22px 14px 22px; text-align: left; font-size: 15px; line-height: 1.5; color: #ffffff; }
             /* Handy: Name als Text unter dem Foto auf der blauen Fläche */
             .artist-hero::after { display: none; }
             .artist-hero .hero-name,
@@ -603,6 +608,14 @@
         /* Feste Hintergrundfarbe dieser Künstlerseite (kein Farbwechsel; der Wechsel der Farben gilt nur für die Startseite) */
         html, body { background-color: #17355E !important; }
     </style>
+    <script>
+    // Sprache des Zitats im Titelbild: nur die Browsersprache (de, fr, en; alle anderen, auch ja/ko, Englisch)
+    (function () {
+        var Q = 'en', bl = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'en'];
+        for (var j = 0; j < bl.length; j++) { var q = String(bl[j]).slice(0, 2).toLowerCase(); if (q === 'de' || q === 'fr' || q === 'en') { Q = q; break; } if (q === 'ja' || q === 'ko') { break; } }
+        document.documentElement.setAttribute('data-qlang', Q);
+    })();
+    </script>
 </head>
 <body>
 
@@ -647,6 +660,7 @@
             <img src="images/thiersch-hero-1920.jpg" alt="Mats Thiersch" width="1920" height="1080" loading="eager">
         </picture>
         <h1 class="hero-name">Mats Thiersch</h1>
+        <p class="hero-quote"><span class="q" data-q="de" lang="de">„Mats Thiersch strahlt Besonnenheit aus. Baut Spannung auf. Ist mitten in der Musik, steht nicht vor oder über dem Orchester. Ein gewaltiger Jubel bricht aus, als er die Arme sinken lässt.“ <span class="src">(Eleonore Büning, Neue Zürcher Zeitung)</span></span><span class="q" data-q="en" lang="en">“Mats Thiersch radiates composure. He builds tension. He is in the middle of the music, not standing in front of or above the orchestra. Tremendous cheering erupts as he lowers his arms.” <span class="src">(Eleonore Büning, Neue Zürcher Zeitung)</span></span><span class="q" data-q="fr" lang="fr">«&nbsp;Mats Thiersch dégage une grande sérénité. Il fait monter la tension. Il est au cœur de la musique, ne se tient ni devant ni au-dessus de l’orchestre. Un immense tonnerre d’applaudissements éclate lorsqu’il laisse retomber les bras.&nbsp;» <span class="src">(Eleonore Büning, Neue Zürcher Zeitung)</span></span></p>
     </div>
 
     <main class="artist-page">
