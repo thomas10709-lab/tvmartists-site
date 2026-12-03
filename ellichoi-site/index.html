@@ -794,7 +794,7 @@
 
         /* Desktop (Versuch): Hochformat-Foto mit weissem Hintergrund wie am Handy, mittig auf hellem Band; Name links daneben (wie auf tvmartists.com) */
         @media (min-width: 641px) {
-            .hero { --ph: clamp(520px, 46vw, 860px); height: auto; display: block; background: #fbfbfb; overflow: hidden; }
+            .hero { --ph: clamp(520px, 46vw, 860px); height: auto; display: block; background: #ffffff; overflow: hidden; }
             .hero::before, .hero::after { display: none; }
             .hero picture.mobile-only { display: block; }
             .hero .hero-photo {
@@ -804,8 +804,11 @@
                 max-width: 100%;
                 margin: 0 auto;
                 object-fit: contain;
-                -webkit-mask-image: linear-gradient(to right, transparent 0, #000 8%, #000 86%, transparent 100%);
-                mask-image: linear-gradient(to right, transparent 0, #000 8%, #000 86%, transparent 100%);
+                /* weiche Ränder links, rechts und unten: Übergang zur weißen Fläche fließend */
+                -webkit-mask-image: linear-gradient(to right, transparent 0, #000 20%, #000 76%, transparent 100%), linear-gradient(to bottom, #000 0, #000 92%, transparent 100%);
+                mask-image: linear-gradient(to right, transparent 0, #000 20%, #000 76%, transparent 100%), linear-gradient(to bottom, #000 0, #000 92%, transparent 100%);
+                -webkit-mask-composite: source-in;
+                mask-composite: intersect;
             }
             .hero .hero-content { position: absolute; top: 56%; left: auto; right: calc(50% + var(--ph) * 0.4); }
             .hero .hero-name { font-size: 6.4vw; color: #111; text-shadow: none; white-space: nowrap; }
