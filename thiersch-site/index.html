@@ -59,6 +59,7 @@
         html[data-qlang="de"] .hero-quote .q[data-q="de"], html[data-qlang="fr"] .hero-quote .q[data-q="fr"], html[data-qlang="en"] .hero-quote .q[data-q="en"], html[data-qlang="ja"] .hero-quote .q[data-q="en"], html[data-qlang="ko"] .hero-quote .q[data-q="en"] { display: inline; }
         .hero-quote .src { display: block; margin-top: .35em; white-space: nowrap; font-style: italic; }
         .hero-quote .m { display: none; }
+        .hero-quote.jfit br.m { display: none; }
         .hero h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; /* Desktop: Name steht im Foto; h1 bleibt fuer Suchmaschinen/Screenreader */ margin: 0 0 14vh 18%; font-family: 'Source Serif 4', Georgia, serif; font-weight: 300; font-size: clamp(50px, 7vw, 120px); line-height: 1.05; letter-spacing: .01em; color: #fff; text-shadow: 0 2px 24px rgba(0, 0, 0, .35); }
 
         /* ---- About ---- */
@@ -471,6 +472,74 @@
     });
     lb.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
     lb.addEventListener('touchend', function (e) { if (x0 === null) { return; } var dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 50) { showLb(cur + (dx < 0 ? 1 : -1)); } });
+})();
+</script>
+<script>
+/* Handy: Die Zeilen des Zitats folgen links dem Schwung der schwarzen Jacke (Kante zwischen weissem Hemd und Jacke).
+   Profil = x-Position der Hemdkante im Foto images/hero-mobile.jpg (560 x 1080 px) je Bildzeile; die Lage im Titelbild folgt "cover".
+   Die Zeilenumbrueche bleiben wie im CSS; jede Zeile wird nur um ihren Abstand zur Kante nach rechts/links versetzt. */
+(function () {
+    var PROFILE = [[560,263],[580,259],[600,256],[620,254],[640,253],[660,252],[680,253],[700,253],[720,254],[740,254],[760,254],[780,254],[800,256],[820,257],[840,259],[860,260],[880,262],[900,263],[920,264],[940,266],[960,268],[980,271],[1000,274],[1020,276],[1060,278]];
+    var hero = document.querySelector('.hero'), h1 = document.querySelector('.hero h1'), q = document.querySelector('.hero-quote');
+    if (!hero || !h1 || !q) { return; }
+    var ORIG = q.innerHTML;
+    function edgeImg(y) {
+        if (y <= PROFILE[0][0]) { return PROFILE[0][1]; }
+        for (var i = 1; i < PROFILE.length; i++) {
+            if (y <= PROFILE[i][0]) { var a = PROFILE[i - 1], b = PROFILE[i]; return a[1] + (b[1] - a[1]) * (y - a[0]) / (b[0] - a[0]); }
+        }
+        return PROFILE[PROFILE.length - 1][1];
+    }
+    function lines(node) {
+        var out = [], r = document.createRange(), start = 0, top = null, i, rc;
+        for (i = 0; i < node.data.length; i++) {
+            r.setStart(node, i); r.setEnd(node, i + 1);
+            rc = r.getClientRects()[0];
+            if (!rc || rc.width === 0) { continue; }
+            if (top !== null && rc.top > top + 3) { out.push([start, i]); start = i; }
+            top = rc.top;
+        }
+        out.push([start, node.data.length]);
+        return out;
+    }
+    function fit() {
+        q.innerHTML = ORIG; q.classList.remove('jfit');
+        if (window.innerWidth > 860) { return; }
+        var hr = hero.getBoundingClientRect();
+        var s = Math.max(hr.width / 560, hr.height / 1080), ox = (hr.width - 560 * s) / 2;
+        var edge = function (y) { return edgeImg((y - hr.top) / s) * s + ox + hr.left; };
+        var h1r = h1.getBoundingClientRect(), qr = q.getBoundingClientRect();
+        var gap = Math.min(60, Math.max(12, h1r.left - edge(h1r.top + h1r.height / 2)));
+        var nodes = [], w = document.createTreeWalker(q, NodeFilter.SHOW_TEXT), n;
+        while ((n = w.nextNode())) { if (n.data.trim() && n.parentNode.getClientRects().length) { nodes.push(n); } }
+        var plans = nodes.map(function (node) {
+            var r = document.createRange(), ls = lines(node);
+            return ls.map(function (l) {
+                r.setStart(node, l[0]); r.setEnd(node, l[1]);
+                var rc = r.getClientRects()[0] || r.getBoundingClientRect();
+                return { text: node.data.slice(l[0], l[1]).replace(/^\s+|\s+$/g, ''), dx: Math.round(edge(rc.top + rc.height / 2) + gap - qr.left) };
+            });
+        });
+        nodes.forEach(function (node, k) {
+            var f = document.createDocumentFragment();
+            plans[k].forEach(function (l) {
+                if (!l.text) { return; }
+                var sp = document.createElement('span');
+                sp.className = 'jl'; sp.textContent = l.text;
+                sp.style.cssText = 'display:block;white-space:nowrap;margin-left:' + l.dx + 'px;';
+                f.appendChild(sp);
+            });
+            node.parentNode.replaceChild(f, node);
+        });
+        q.classList.add('jfit');
+    }
+    var t;
+    function later() { clearTimeout(t); t = setTimeout(fit, 60); }
+    window.addEventListener('resize', later);
+    window.addEventListener('load', fit);
+    if (document.fonts && document.fonts.ready) { document.fonts.ready.then(fit); }
+    new MutationObserver(later).observe(document.documentElement, { attributes: true, attributeFilter: ['data-qlang'] });
+    fit();
 })();
 </script>
 </body>
