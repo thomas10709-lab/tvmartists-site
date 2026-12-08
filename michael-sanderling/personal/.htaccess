@@ -9,6 +9,9 @@ DirectoryIndex index.html
   RewriteEngine On
   RewriteCond %{HTTP_HOST} ^www\.michaelsanderling\.de$ [NC]
   RewriteRule ^ https://michaelsanderling.de%{REQUEST_URI} [L,R=301]
+
+  # Alte Konzert-Unterseiten (/event/... aus der frueheren Version der Website, bei Google noch gelistet) -> Startseite (301).
+  RewriteRule ^event(/.*)?$ https://michaelsanderling.de/ [L,R=301]
 </IfModule>
 
 <IfModule mod_headers.c>
