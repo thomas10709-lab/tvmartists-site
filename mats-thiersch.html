@@ -870,6 +870,7 @@
         var box = document.getElementById('mats-cal'); if (!box) { return; }
         var FEED_URL = 'https://script.google.com/macros/s/AKfycbzhzLFHoBbDHB7BjQ_OQpl8zFOrezpsJ1ssEFGaMvMrcnYJ7_3VaoqzgQ2g665gR1OFYQ/exec';
         var CACHE_URL = 'termine.php?a=mats';
+        var LAST_SHOWN = new Date(2027, 6, 31);   // nur Termine bis Ende Juli 2027 anzeigen (weitere stehen in der Tabelle und in der TVM-App, nicht auf der Website)
         var MM = { JAN: 0, FEB: 1, MAR: 2, APR: 3, MAI: 4, MAY: 4, JUN: 5, JUL: 6, AUG: 7, SEP: 8, OKT: 9, OCT: 9, NOV: 10, DEZ: 11, DEC: 11, MRZ: 2, 'MÄR': 2 };
         function pdate(str) {
             if (!str) { return null; }
@@ -889,7 +890,7 @@
             var evs = text.trim().split('###EVENT###').filter(function (b) { return b.trim() !== ''; }).map(function (b, i) {
                 var parts = b.trim().split('---').map(function (p) { return p.trim(); }), fl = parts[0].split('\n').map(function (s) { return s.trim(); });
                 return { date: fl[0] || '', city: fl[1] || '', venue: parts[1] || '', orchestra: parts[2] || '', program: parts[3] || '', pd: pdate(fl[0] || ''), i: i };
-            }).filter(function (e) { return e.city !== '' && e.pd !== null; }).sort(function (a, b) { return (a.pd - b.pd) || (a.i - b.i); });
+            }).filter(function (e) { return e.city !== '' && e.pd !== null && e.pd <= LAST_SHOWN; }).sort(function (a, b) { return (a.pd - b.pd) || (a.i - b.i); });
             if (!evs.length) { return; }
             box.textContent = '';
             evs.forEach(function (e) {
