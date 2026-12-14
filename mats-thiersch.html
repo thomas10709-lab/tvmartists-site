@@ -870,7 +870,7 @@
         var box = document.getElementById('mats-cal'); if (!box) { return; }
         var FEED_URL = 'https://script.google.com/macros/s/AKfycbzhzLFHoBbDHB7BjQ_OQpl8zFOrezpsJ1ssEFGaMvMrcnYJ7_3VaoqzgQ2g665gR1OFYQ/exec';
         var CACHE_URL = 'termine.php?a=mats';
-        var LAST_SHOWN = new Date(2027, 6, 31);   // nur Termine bis Ende Juli 2027 anzeigen (weitere stehen in der Tabelle und in der TVM-App, nicht auf der Website)
+        var LAST_SHOWN = (function () { var n = new Date(); return new Date(n.getMonth() >= 4 ? n.getFullYear() + 1 : n.getFullYear(), 6, 31); })();   // Saison startet im August; ab 1. Mai ist die neue Saison sichtbar, spaetere Termine stehen nur in der Tabelle/TVM-App
         var MM = { JAN: 0, FEB: 1, MAR: 2, APR: 3, MAI: 4, MAY: 4, JUN: 5, JUL: 6, AUG: 7, SEP: 8, OKT: 9, OCT: 9, NOV: 10, DEZ: 11, DEC: 11, MRZ: 2, 'MÄR': 2 };
         function pdate(str) {
             if (!str) { return null; }

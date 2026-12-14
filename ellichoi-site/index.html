@@ -1510,12 +1510,13 @@
             document.querySelectorAll('.concert[data-end]').forEach(function (c) { c.style.display = c.getAttribute('data-end') < today ? 'none' : ''; c.classList.remove('is-first'); });
             document.querySelectorAll('.concert-list').forEach(function (l) { var f = Array.prototype.find.call(l.children, function (c) { return c.style.display !== 'none'; }); if (f) { f.classList.add('is-first'); } });
         }
+        function tvmSeasonEnd() { var n = new Date(); return new Date(n.getMonth() >= 4 ? n.getFullYear() + 1 : n.getFullYear(), 6, 31); }   // Saison startet im August; ab 1. Mai ist die neue Saison sichtbar, spaetere Termine bleiben verborgen
         function parse(text) {
             return text.trim().split('###EVENT###').filter(function (b) { return b.trim() !== ''; }).map(function (b, i) {
                 var parts = b.trim().split('---').map(function (p) { return p.trim(); }), fl = lines(parts[0]);
                 var ds = dates(fl[0] || '');
                 return { ds: ds, city: fl[1] || '', venue: lines(parts[1]), orch: lines(parts[2]), prog: lines(parts[3]), i: i };
-            }).filter(function (e) { return e.city !== '' && e.ds.length > 0; }).sort(function (a, b) { return (a.ds[0] - b.ds[0]) || (a.i - b.i); });
+            }).filter(function (e) { return e.city !== '' && e.ds.length > 0 && e.ds[0] <= tvmSeasonEnd(); }).sort(function (a, b) { return (a.ds[0] - b.ds[0]) || (a.i - b.i); });
         }
         function render(evs) {
             document.querySelectorAll('.concert-list').forEach(function (list) {

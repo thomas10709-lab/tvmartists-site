@@ -564,13 +564,14 @@ nav.main{font-size:clamp(16px,1.18vw,22px)}
   // Termine kommen aus dem Zwischenspeicher von tvmartists.com (schnell, max. 5 Minuten alt); ist er nicht erreichbar, direkt bei Google wie bisher.
   var CACHE_URL="https://tvmartists.com/termine.php?a=sanderling";
   function loadFeed(){return fetch(CACHE_URL).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){if(t.indexOf("###EVENT###")<0)throw 0;return t}).catch(function(){return fetch(FEED_URL).then(function(r){if(dbg&&!r.ok)dbgBox("Feed answered with HTTP "+r.status);return r.text()})})}
+  function tvmSeasonEnd() { var n = new Date(); return new Date(n.getMonth() >= 4 ? n.getFullYear() + 1 : n.getFullYear(), 6, 31); }   // Saison startet im August; ab 1. Mai ist die neue Saison sichtbar, spaetere Termine bleiben verborgen
   loadFeed().then(function(text){
     if(dbg&&text.indexOf("###EVENT###")<0)dbgBox("Feed returned no events. First 400 characters:\n\n"+text.slice(0,400));
     var all0=text.trim().split("###EVENT###").filter(function(b){return b.trim()!==""}).map(function(b){
       var parts=b.trim().split("---").map(function(p){return p.trim()}),fl=parts[0].split("\n").map(function(s){return s.trim()});
       return{date:fl[0]||"",city:fl[1]||"",venue:parts[1]||"",orchestra:parts[2]||"",program:parts[3]||"",pd:pdate(fl[0]||"")};
     });
-    var events=all0.filter(function(e){return e.city!==""&&e.pd!==null}).map(function(e,i){e.i=i;return e}).sort(function(a,b){return (a.pd-b.pd)||(a.i-b.i)});
+    var events=all0.filter(function(e){return e.city!==""&&e.pd!==null&&e.pd<=tvmSeasonEnd()}).map(function(e,i){e.i=i;return e}).sort(function(a,b){return (a.pd-b.pd)||(a.i-b.i)});
     if(/[?&]caldebug/.test(location.search)){
       var pre=document.createElement("pre");pre.style.cssText="position:fixed;z-index:999;left:10px;top:10px;right:10px;bottom:10px;overflow:auto;background:#fff;color:#000;border:2px solid #c00;padding:14px;font:12px/1.4 monospace;white-space:pre-wrap";
       var bad=all0.filter(function(e){return !(e.city!==""&&e.pd!==null)});

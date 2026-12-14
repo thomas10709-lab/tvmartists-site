@@ -1039,6 +1039,7 @@
                 lines(ev.program);
                 return box;
             }
+            function tvmSeasonEnd() { var n = new Date(); return new Date(n.getMonth() >= 4 ? n.getFullYear() + 1 : n.getFullYear(), 6, 31); }   // Saison startet im August; ab 1. Mai ist die neue Saison sichtbar, spaetere Termine bleiben verborgen
             function renderList(target, list) {
                 target.textContent = "";
                 list.forEach(function (ev) { target.appendChild(renderEvent(ev)); });
@@ -1052,7 +1053,7 @@
                         const firstLines = parts[0].split("\n").map(function (s) { return s.trim(); });
                         const date = firstLines[0] || "";
                         return { date: date, city: firstLines[1] || "", venue: parts[1] || "", orchestra: parts[2] || "", program: parts[3] || "", parsedDate: parseEventDate(date) };
-                    }).filter(function (ev) { return ev.city !== "" && ev.parsedDate !== null; });
+                    }).filter(function (ev) { return ev.city !== "" && ev.parsedDate !== null && ev.parsedDate <= tvmSeasonEnd(); });
 
                     const today = new Date();
                     today.setHours(0, 0, 0, 0);

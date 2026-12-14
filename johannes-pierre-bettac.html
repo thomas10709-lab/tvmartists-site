@@ -865,6 +865,7 @@
                 }
                 return box;
             }
+            function tvmSeasonEnd() { var n = new Date(); return new Date(n.getMonth() >= 4 ? n.getFullYear() + 1 : n.getFullYear(), 6, 31); }   // Saison startet im August; ab 1. Mai ist die neue Saison sichtbar, spaetere Termine bleiben verborgen
             function renderList(target, list) {
                 target.textContent = "";
                 list.forEach(function (ev) { target.appendChild(renderEvent(ev)); });
@@ -879,6 +880,7 @@
                         const firstLines = parts[0].split("\n").map(function (s) { return s.trim(); }).filter(Boolean);
                         const dates = (firstLines[0] || "").split(",").map(parseGermanDate).filter(function (d) { return d !== null; });
                         dates.forEach(function (d) {
+                            if (d > tvmSeasonEnd()) { return; }
                             events.push({ date: d, venue: firstLines[1] || "", piece: parts[1] || "", ensemble: parts[2] || "", cast: parts[3] || "" });
                         });
                     });
