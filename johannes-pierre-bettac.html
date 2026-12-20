@@ -503,6 +503,13 @@
         html {
             scroll-padding-top: 1cm;
         }
+        /* Latest news: fester Link zur neuesten Text-News, direkt unter der Menüleiste */
+        .latest-strip { background: #1F4270; color: #ffffff; font-family: 'Raleway', sans-serif; font-size: 15px; font-weight: 300; letter-spacing: 0.02em; line-height: 1.4; text-align: center; padding: 10px 20px; box-sizing: border-box; }
+        .latest-strip .ls-label { text-transform: uppercase; font-size: 12px; letter-spacing: 0.12em; opacity: 0.8; margin-right: 10px; }
+        .latest-strip a, .latest-strip a:visited { color: #ffffff; text-decoration: underline; text-underline-offset: 3px; }
+        .latest-strip .ls-all { margin-left: 14px; white-space: nowrap; opacity: 0.85; }
+        @media (max-width: 768px) { .latest-strip { font-size: 14px; padding: 9px 16px; } .latest-strip .ls-label { display: block; margin: 0 0 2px 0; } .latest-strip .ls-all { display: block; margin: 3px 0 0 0; } }
+
         .site-banner {
             position: sticky;
             top: 0;
@@ -696,6 +703,9 @@
         </nav>
     </header>
 
+    <!-- LATEST NEWS: fester Link zur neuesten Text-News (bei neuer News hier Titel und Adresse austauschen; Archiv: news.html) -->
+    <div class="latest-strip"><span class="ls-label">Latest news</span><a href="news-bettac-bunbury.html">Johannes Pierre Bettac dirigiert die Premiere von „Mein Freund Bunbury“ in Weimar</a><a class="ls-all" href="news.html?artist=johannes-pierre-bettac">All news &rarr;</a></div>
+
     <!-- HERO (Querformat auf dem Desktop, Hochformat auf dem Handy; Name als Text) -->
     <div class="artist-hero artist-hero--overlay-desktop artist-hero--name-bottom">
         <picture>
@@ -716,7 +726,6 @@
 
         <!-- BUTTON-REIHE -->
         <div id="top-button-row">
-            <a href="news.html?artist=johannes-pierre-bettac" class="custom-btn" data-news-button>News</a>
             <a href="https://www.dropbox.com/scl/fo/xa1ut0k0enex4wgtbzln5/AFWfG-DQG73ABhEBBPzfz6Y?rlkey=zzr909ajfnzso84a3dpzjdwlt&dl=0" target="_blank" rel="noopener" class="custom-btn">Photo Download</a>
             <a href="https://youtube.com/playlist?list=PLRL6DaBswqAQ&si=cu2GWr5JxNil8lvE" target="_blank" rel="noopener" class="custom-btn">Videos</a>
             <a href="https://johannespierrebettac.com/" target="_blank" rel="noopener" class="custom-btn">Official Website</a>
@@ -804,7 +813,6 @@
 
     <!-- NEWS-KARUSSELL: eigene Liste (news-data/news.json), sonst WordPress -->
     <script src="news-carousel.js?v=16" defer></script>
-    <script src="news-button.js?v=1" defer></script>
 
     <!-- KALENDER: lädt die Termine aus dem Google-Sheet-Feed -->
     <script>

@@ -463,6 +463,13 @@
         html {
             scroll-padding-top: 1cm;
         }
+        /* Latest news: fester Link zur neuesten Text-News, direkt unter der Menüleiste */
+        .latest-strip { background: #1F4270; color: #ffffff; font-family: 'Raleway', sans-serif; font-size: 15px; font-weight: 300; letter-spacing: 0.02em; line-height: 1.4; text-align: center; padding: 10px 20px; box-sizing: border-box; }
+        .latest-strip .ls-label { text-transform: uppercase; font-size: 12px; letter-spacing: 0.12em; opacity: 0.8; margin-right: 10px; }
+        .latest-strip a, .latest-strip a:visited { color: #ffffff; text-decoration: underline; text-underline-offset: 3px; }
+        .latest-strip .ls-all { margin-left: 14px; white-space: nowrap; opacity: 0.85; }
+        @media (max-width: 768px) { .latest-strip { font-size: 14px; padding: 9px 16px; } .latest-strip .ls-label { display: block; margin: 0 0 2px 0; } .latest-strip .ls-all { display: block; margin: 3px 0 0 0; } }
+
         .site-banner {
             position: sticky;
             top: 0;
@@ -664,6 +671,9 @@
         </nav>
     </header>
 
+    <!-- LATEST NEWS: fester Link zur neuesten Text-News (bei neuer News hier Titel und Adresse austauschen; Archiv: news.html) -->
+    <div class="latest-strip"><span class="ls-label">Latest news</span><a href="news-thiersch-concours-presse-en.html">Concours de Genève 2026: Mats Thiersch in the international press</a><a class="ls-all" href="news.html?artist=mats-thiersch">All news &rarr;</a></div>
+
     <!-- HERO (Hochformat-Foto auf dem Handy) -->
     <div class="artist-hero">
         <picture>
@@ -799,7 +809,6 @@
 
     <!-- NEWS-KARUSSELL: eigene Liste (news-data/news.json), sonst WordPress -->
     <script src="news-carousel.js?v=16" defer></script>
-    <script src="news-button.js?v=1" defer></script>
 
     <!-- HEADER: BEIM RUNTERSCROLLEN AUSBLENDEN, BEIM HOCHSCROLLEN EINBLENDEN -->
     <script>
