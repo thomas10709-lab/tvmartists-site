@@ -510,6 +510,15 @@
         .latest-strip .ls-all { margin-left: 14px; white-space: nowrap; opacity: 0.85; }
         @media (max-width: 768px) { .latest-strip { font-size: 14px; padding: 9px 16px; } .latest-strip .ls-label { display: block; margin: 0 0 2px 0; } .latest-strip .ls-all { display: block; margin: 3px 0 0 0; } }
 
+        /* Kontakt-Block über der Knopfreihe */
+        .contact-title { margin: 6px auto 16px auto; color: #ffffff; font-family: 'Raleway', sans-serif; font-size: 19px; font-weight: 300; letter-spacing: 0.02em; line-height: 1.6; text-align: center; }
+        .contact-block { width: 66%; max-width: 640px; margin: 0 auto 26px auto; color: #ffffff; font-family: 'Raleway', sans-serif; font-size: 15px; font-weight: 300; letter-spacing: 0.02em; line-height: 1.6; text-align: center; display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px 24px; -webkit-font-smoothing: antialiased; }
+        .contact-block .cb-name { font-weight: 500; }
+        .contact-block .cb-role { opacity: 0.85; }
+        .contact-block a, .contact-block a:visited { color: #ffffff; text-decoration: none; }
+        .contact-block a:hover { text-decoration: underline; text-underline-offset: 3px; }
+        @media (max-width: 768px) { .contact-block { width: 100%; max-width: none; padding: 0 20px; box-sizing: border-box; grid-template-columns: 1fr; gap: 16px; } }
+
         .site-banner {
             position: sticky;
             top: 0;
@@ -722,6 +731,23 @@
         <!-- KURZTITEL -->
         <div id="future-projects-wrapper">
             <div class="fp-title">2. Kapellmeister Deutsches Nationaltheater Weimar</div>
+        </div>
+
+        <!-- KONTAKT -->
+        <h2 class="contact-title">Contact</h2>
+        <div class="contact-block" id="contact-block">
+            <div class="cb-item">
+                <div class="cb-name">Thomas Voigt</div>
+                <div class="cb-role">Managing Director</div>
+                <div><a href="tel:+4915223463706">+49 1522 3463 706</a></div>
+                <div><a href="mailto:thomas@tvmartists.com">thomas@tvmartists.com</a></div>
+            </div>
+            <div class="cb-item">
+                <div class="cb-name">Toma Willen</div>
+                <div class="cb-role">Artist Manager</div>
+                <div><a href="tel:+33631721278">+33 6 31 72 12 78</a></div>
+                <div><a href="mailto:willen@tvmartists.com">willen@tvmartists.com</a></div>
+            </div>
         </div>
 
         <!-- BUTTON-REIHE -->
