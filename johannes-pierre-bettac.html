@@ -519,6 +519,10 @@
         .contact-block a:hover { text-decoration: underline; text-underline-offset: 3px; }
         @media (max-width: 768px) { .contact-block { width: 100%; max-width: none; padding: 0 20px; box-sizing: border-box; grid-template-columns: 1fr; gap: 16px; } }
 
+        /* Sprungmarken (Biography/Calendar) unterhalb der fixierten Menüleiste */
+        #biography, #calendar, #calendar-preview-wrapper { scroll-margin-top: 90px; }
+        html { scroll-behavior: smooth; }
+
         .site-banner {
             position: sticky;
             top: 0;
@@ -752,9 +756,10 @@
 
         <!-- BUTTON-REIHE -->
         <div id="top-button-row">
+            <a href="#biography" class="custom-btn">Biography</a>
+            <a href="#calendar-preview-wrapper" class="custom-btn">Calendar</a>
             <a href="https://www.dropbox.com/scl/fo/xa1ut0k0enex4wgtbzln5/AFWfG-DQG73ABhEBBPzfz6Y?rlkey=zzr909ajfnzso84a3dpzjdwlt&dl=0" target="_blank" rel="noopener" class="custom-btn">Photo Download</a>
             <a href="https://youtube.com/playlist?list=PLRL6DaBswqAQ&si=cu2GWr5JxNil8lvE" target="_blank" rel="noopener" class="custom-btn">Videos</a>
-            <a href="https://johannespierrebettac.com/" target="_blank" rel="noopener" class="custom-btn">Official Website</a>
         </div>
 
         <!-- NEWS-KARUSSELL (WordPress-Kategorie 12 = Johannes Pierre Bettac) -->
@@ -783,7 +788,7 @@
         </section>
 
         <!-- BIOGRAPHY -->
-        <div class="container-content">
+        <div class="container-content" id="biography">
 
             Johannes Pierre Bettac (born 1999) has been engaged as 2nd Kapellmeister at the Deutsches Nationaltheater Weimar starting with the 2025/2026 season.<br><span class="para-gap"></span>
 

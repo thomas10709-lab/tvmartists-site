@@ -485,6 +485,10 @@
         .contact-block a:hover { text-decoration: underline; text-underline-offset: 3px; }
         @media (max-width: 768px) { .contact-block { width: 100%; max-width: none; padding: 0 20px; box-sizing: border-box; grid-template-columns: 1fr; gap: 16px; } }
 
+        /* Sprungmarken (Biography/Calendar) unterhalb der fixierten Menüleiste */
+        #biography, #calendar, #calendar-preview-wrapper { scroll-margin-top: 90px; }
+        html { scroll-behavior: smooth; }
+
         .site-banner {
             position: sticky;
             top: 0;
@@ -722,9 +726,9 @@
 
         <!-- BUTTON-REIHE -->
         <div id="top-button-row">
+            <a href="#biography" class="custom-btn">Biography</a>
             <a href="https://www.dropbox.com/scl/fo/hyw8jf6tl4lhrspy3cgpb/ABVhKIaZpXsOVdRvJ7S3GUg?rlkey=k7lxm5azzlh6zrs0h4qckr12c&e=4&dl=0" target="_blank" rel="noopener" class="custom-btn">Photo Download</a>
             <a href="https://tinyurl.com/youtubecagnasso" target="_blank" rel="noopener" class="custom-btn">Videos</a>
-            <a href="https://francescocagnasso.com" target="_blank" rel="noopener" class="custom-btn">Official Website</a>
         </div>
 
         <!-- NEWS-KARUSSELL: eigene Liste (news-data/news.json, Seite "francesco-cagnasso" in news-admin) -->
@@ -741,7 +745,7 @@
         </div>
 
         <!-- BIOGRAPHY -->
-        <div class="container-content">
+        <div class="container-content" id="biography">
 
             The Italian-Swiss conductor Francesco Cagnasso is considered one of the most promising young orchestral conductors of his generation. From January 2024 to June 2025, he served as Assistant Conductor to Michael Sanderling with the Lucerne Symphony Orchestra, where he gained significant artistic experience and was closely involved in the orchestra's musical work. In 2026, he reached the final of the Solti International Conducting Competition in Budapest.<br><span class="para-gap"></span>
 
