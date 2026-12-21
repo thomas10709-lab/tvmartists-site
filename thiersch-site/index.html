@@ -50,6 +50,15 @@
         .site-nav.solid ul { height: 62px; }
         .site-nav.solid a { color: #000; }
 
+        /* ---- Nach-oben-Kreis unter dem Instagram-Symbol; fuellt sich beim Scrollen ---- */
+        #to-top { position: fixed; z-index: 22; top: 80px; right: calc(clamp(24px, 5vw, 72px) - 3px); width: 28px; height: 28px; padding: 0; border: 0; border-radius: 50%; background: #fff; color: #000; cursor: pointer; box-shadow: 0 1px 4px rgba(0, 0, 0, .25); opacity: 0; visibility: hidden; transition: opacity .2s, visibility .2s; -webkit-tap-highlight-color: transparent; }
+        #to-top.show { opacity: 1; visibility: visible; }
+        #to-top svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+        #to-top circle { fill: none; stroke-width: 2.5; }
+        #to-top .trk { stroke: #ddd; }
+        #to-top .prg { stroke: #111; stroke-linecap: round; }
+        #to-top span { position: relative; display: block; font: 14px/28px Arial, sans-serif; text-align: center; }
+
         /* ---- Titelbild ---- */
         .hero { position: relative; min-height: 100vh; min-height: 100svh; background: #0b0e13 url('images/hero.jpg') center / cover no-repeat; display: flex; align-items: flex-end; }
         .hero picture, .hero img { display: none; }
@@ -152,6 +161,7 @@
             .hero-quote .d { display: none; }
             .hero-quote .m { display: inline; }
             .site-nav .ig-side { display: none; }
+            #to-top { top: 58px; right: 16px; }
             .site-nav .ig-li { display: block; }
             .site-nav .burger { display: block; }
             .site-nav ul, .site-nav.solid ul { position: fixed; z-index: 25; top: 0; left: 0; right: 0; bottom: 0; height: auto; background: rgba(9, 11, 14, .97); flex-direction: column; justify-content: center; align-items: center; gap: 30px; display: none; }
@@ -237,6 +247,8 @@
     </ul>
     <a class="ig ig-side" href="https://www.instagram.com/mats.thiersch/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7zm5 3.5A4.5 4.5 0 1 1 7.5 12 4.5 4.5 0 0 1 12 7.5zm0 2A2.5 2.5 0 1 0 14.5 12 2.5 2.5 0 0 0 12 9.5zM17.2 5.8a1.1 1.1 0 1 1-1.1 1.1 1.1 1.1 0 0 1 1.1-1.1z"/></svg></a>
 </nav>
+
+<button id="to-top" type="button" aria-label="Back to top"><svg viewBox="0 0 28 28" aria-hidden="true"><circle class="trk" cx="14" cy="14" r="12"/><circle class="prg" cx="14" cy="14" r="12" stroke-dasharray="75.4" stroke-dashoffset="75.4"/></svg><span>&#8593;</span></button>
 
 <header class="hero" id="top">
     <!-- Titelfoto: images/hero.jpg (Desktop) und images/hero-mobile.jpg (Handy) – VORLAEUFIGE Fotos, durch die Originale gleichen Namens ersetzen -->
@@ -359,6 +371,15 @@
     var nav = document.getElementById('nav'), hero = document.getElementById('top');
     function onScroll() { nav.classList.toggle('solid', window.scrollY > hero.offsetHeight * 0.7); }
     window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+    // Nach-oben-Kreis: erscheint nach 400 px, Ring fuellt sich mit dem Scroll-Fortschritt
+    var up = document.getElementById('to-top'), prg = up.querySelector('.prg');
+    function onProgress() {
+        var y = window.pageYOffset || document.documentElement.scrollTop, h = document.documentElement.scrollHeight - window.innerHeight;
+        up.classList.toggle('show', y > 400);
+        prg.style.strokeDashoffset = 75.4 * (1 - (h > 0 ? Math.min(1, y / h) : 0));
+    }
+    window.addEventListener('scroll', onProgress, { passive: true }); window.addEventListener('resize', onProgress); onProgress();
+    up.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
     // Bio: Sprachumschalter und "read more" / "read less" (in der jeweiligen Sprache)
     var RM = { en: ['read more', 'read less'], de: ['weiterlesen', 'weniger anzeigen'], fr: ['lire la suite', 'réduire'], ja: ['続きを読む', '閉じる'], ko: ['더 보기', '접기'] };
     var rmBtn = document.getElementById('aboutBtn'), rmBox = document.getElementById('aboutMore');
