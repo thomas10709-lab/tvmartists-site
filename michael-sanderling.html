@@ -614,6 +614,10 @@
         .latest-strip .ls-all { margin-left: 14px; white-space: nowrap; opacity: 0.85; }
         @media (max-width: 768px) { .latest-strip { font-size: 14px; padding: 9px 16px; } .latest-strip .ls-label { display: block; margin: 0 0 2px 0; } .latest-strip .ls-all { display: block; margin: 3px 0 0 0; } }
 
+        /* Sprungmarken (Biography/Calendar) unterhalb der fixierten Menüleiste */
+        #biography, #calendar, #calendar-preview-wrapper { scroll-margin-top: 90px; }
+        html { scroll-behavior: smooth; }
+
         .site-banner {
             position: sticky;
             top: 0;
@@ -872,6 +876,8 @@
 
         <!-- BUTTON-REIHE -->
         <div id="top-button-row">
+            <a href="#biography" class="custom-btn">Biography</a>
+            <a href="#calendar-preview-wrapper" class="custom-btn">Calendar</a>
             <a href="https://www.dropbox.com/scl/fo/an30w2p1geeb4te69e9cv/AJz6dwPxvScdZ8i6qud-COM?rlkey=cxx4pitj469kzho4vkqz7o9hy&e=1&dl=0" target="_blank" rel="noopener" class="custom-btn">Photo Download</a>
             <a href="https://tinyurl.com/youtubesanderling" target="_blank" rel="noopener" class="custom-btn">Videos</a>
         </div>
@@ -903,7 +909,7 @@
         </section>
 
         <!-- BIOGRAPHY -->
-        <div class="container-content">
+        <div class="container-content" id="biography">
 
             <h2 class="bio-headline">The Architect of Sound: <br>Michael Sanderling's journey from the world-class cello to the conductor's podium</h2>
 

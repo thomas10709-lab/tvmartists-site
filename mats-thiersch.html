@@ -479,6 +479,10 @@
         .contact-block a:hover { text-decoration: underline; text-underline-offset: 3px; }
         @media (max-width: 768px) { .contact-block { width: 100%; max-width: none; padding: 0 20px; box-sizing: border-box; grid-template-columns: 1fr; gap: 16px; } }
 
+        /* Sprungmarken (Biography/Calendar) unterhalb der fixierten Menüleiste */
+        #biography, #calendar, #calendar-preview-wrapper { scroll-margin-top: 90px; }
+        html { scroll-behavior: smooth; }
+
         .site-banner {
             position: sticky;
             top: 0;
@@ -742,6 +746,8 @@
 
         <!-- BUTTON-REIHE -->
         <div id="top-button-row">
+            <a href="#biography" class="custom-btn">Biography</a>
+            <a href="#calendar" class="custom-btn">Calendar</a>
             <a href="https://www.dropbox.com/scl/fo/i2ixplget98d5xvvjoi8n/AH-OklR4ffGZw9KttNXUP-o?rlkey=azodsh0k3q5fbzpxu8v5poasn&dl=0" target="_blank" rel="noopener" class="custom-btn">Photo Download</a>
             <a href="https://www.youtube.com/playlist?list=PLrmAgOdd1GnhvRiwyvkAi5HsBh4Ne65mi" target="_blank" rel="noopener" class="custom-btn">Videos</a>
         </div>
@@ -760,7 +766,7 @@
         </div>
 
         <!-- BIOGRAPHY -->
-        <div class="container-content">
+        <div class="container-content" id="biography">
 
             <strong>Biography</strong><br><span class="para-gap"></span>
 
@@ -774,7 +780,7 @@
 
             <br><span class="para-gap"></span>
 
-            <strong>Calendar</strong><br><span class="para-gap"></span>
+            <strong id="calendar">Calendar</strong><br><span class="para-gap"></span>
 
             <div class="cal2" id="mats-cal">
                     <article class="event"><div class="ev-l"><p class="d">09 Jun 2026 – 12 Jun 2026</p><p>Zurich, Switzerland</p></div><div class="ev-r"><p class="o">Tonhalle-Orchester Zürich</p><p class="sp"></p><p>Conductors Academy with Paavo Järvi</p></div></article>
