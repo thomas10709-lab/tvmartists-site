@@ -374,6 +374,13 @@
         }
 
         /* Future projects: weiße Schrift auf Blau, Blocktext in ca. 66 % der News-Breite */
+        /* Kontakt-Block unter den Labels */
+        .contact-block { width: 66%; margin: 6px auto 26px auto; color: #ffffff; font-family: 'Raleway', sans-serif; font-size: 15px; font-weight: 300; letter-spacing: 0.02em; line-height: 1.6; text-align: center; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px 24px; -webkit-font-smoothing: antialiased; }
+        .contact-block .cb-name { font-weight: 500; }
+        .contact-block .cb-role { opacity: 0.85; }
+        .contact-block a, .contact-block a:visited { color: #ffffff; text-decoration: none; }
+        .contact-block a:hover { text-decoration: underline; text-underline-offset: 3px; }
+        @media (max-width: 768px) { .contact-block { width: 100%; padding: 0 20px; box-sizing: border-box; grid-template-columns: 1fr; gap: 16px; } }
         .fp-block {
             width: 66%;
             margin: 6px auto 22px auto;
@@ -800,7 +807,7 @@
     </header>
 
     <!-- LATEST NEWS: fester Link zur neuesten Text-News (bei neuer News hier Titel und Adresse austauschen; Archiv: news.html) -->
-    <div class="latest-strip"><span class="ls-label">Latest news</span><a href="news-article.php?id=20261117-230946-b4c2b5">Michael Sanderling to become new Principal Guest Conductor of the Düsseldorfer Symphoniker</a><a class="ls-all" href="news.html?artist=michael-sanderling">All news &rarr;</a></div>
+    <div class="latest-strip"><span class="ls-label">Latest news</span><a href="news-article.php?id=20261117-230946-b4c2b5">Michael Sanderling to become new Principal Guest Conductor of the Düsseldorfer Symphoniker</a><a class="ls-all" href="news.html?artist=michael-sanderling">All news about Michael Sanderling &rarr;</a></div>
 
     <!-- HERO (Bilder vorerst von WP) -->
     <div class="artist-hero artist-hero--wp">
@@ -838,6 +845,27 @@
         <div class="fp-labels">
             <img src="images/logo-sony-classical.png" alt="Sony Classical" width="480" height="480">
             <img src="images/logo-warner-classics.png" alt="Warner Classics" width="600" height="246">
+        </div>
+
+        <!-- KONTAKT -->
+        <div class="contact-block" id="contact-block">
+            <div class="cb-item">
+                <div class="cb-name">Thomas Voigt</div>
+                <div class="cb-role">Managing Director</div>
+                <div><a href="tel:+4915223463706">+49 1522 3463 706</a></div>
+                <div><a href="mailto:thomas@tvmartists.com">thomas@tvmartists.com</a></div>
+            </div>
+            <div class="cb-item">
+                <div class="cb-name">Toma Willen</div>
+                <div class="cb-role">Artist Manager</div>
+                <div><a href="tel:+33631721278">+33 6 31 72 12 78</a></div>
+                <div><a href="mailto:willen@tvmartists.com">willen@tvmartists.com</a></div>
+            </div>
+            <div class="cb-item">
+                <div class="cb-name">Alex MacDonald</div>
+                <div class="cb-role">Administration</div>
+                <div><a href="mailto:alex@tvmartists.com">alex@tvmartists.com</a></div>
+            </div>
         </div>
 
         <!-- BUTTON-REIHE -->
