@@ -14,7 +14,7 @@ Sprache mit dem Inhaber (Thomas Voigt, Berlin): **Deutsch**. Website-Texte in de
 
 ## Aufbau
 Ein Repository, mehrere Seiten (Übersicht mit Adresse, Ordner, Deployment: siehe `STATUS.md`).
-- tvmartists.com: Dateien im Wurzelverzeichnis (`index.html`, Künstlerseiten `*.html`, News, `termine.php`). Deployment: `deploy.yml` (SSH-Befehl `deploy` auf dem ALL-INKL-Server nach Merge auf `main`).
+- tvmartists.com: Dateien im Wurzelverzeichnis (`index.html`, Künstlerseiten `*.html`, News, `termine.php`). Deployment: `deploy.yml` (FTPS nach Merge auf `main`; neue Ordner/Dateiarten dort ergänzen).
 - Weitere Seiten per FTPS-Workflow (`lftp`), jeweils nur bei Änderungen im eigenen Ordner: `ellichoi-site/`, `michael-sanderling/personal/`, `predanvoigt-site/`, `thiersch-site/`.
 - Schriften liegen selbst gehostet (OFL) in den `fonts/`-Ordnern, kein Google-Fonts-Abruf.
 

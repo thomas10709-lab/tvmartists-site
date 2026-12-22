@@ -4,7 +4,7 @@ Pflege: Bei jeder abgeschlossenen Änderung im selben Pull Request anpassen. Nur
 
 | Seite | Adresse | Ordner | Deployment | Status |
 |---|---|---|---|---|
-| TVM artists | tvmartists.com | Wurzel | `deploy.yml` (SSH `deploy`, nach Merge auf `main`), Cloudflare davor | live |
+| TVM artists | tvmartists.com | Wurzel | `deploy.yml` (FTPS, nach Merge auf `main`; nur die dort aufgezählten Dateien), Cloudflare davor | live |
 | Elli Choi | ellichoi.com | `ellichoi-site/` | `deploy-ellichoi.yml` (FTPS; kopiert auch `google*.html` für die Search Console) | live; `.htaccess` leitet http → https und `www` → `ellichoi.com` um (301); Search Console: Bestätigungsdatei `ellichoi-site/google4aab9005a6bfce86.html` (nicht löschen), danach Sitemap einreichen |
 | Michael Sanderling | michaelsanderling.de | `michael-sanderling/personal/` | `deploy-sanderling.yml` (FTPS) | live |
 | Predan Voigt | predanvoigt.com | `predanvoigt-site/` | `deploy-predanvoigt.yml` (FTPS) | live |
