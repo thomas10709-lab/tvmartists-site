@@ -36,6 +36,7 @@ jobs:
           cp ./*.html ./*.php ./*.js ./*.xml ./*.pdf favicon* apple-touch-icon.png robots.txt dist/
           cp -r images ellichoi news-admin news-translations michael-sanderling dist/
           rm -rf dist/michael-sanderling/personal
+          rm -f dist/michael-sanderling/mso-history.docx dist/michael-sanderling/mso-history.html dist/michael-sanderling/NDR-MSO-history-mix.html   # gehoeren in die TVM-App
           find dist \( -name '.DS_Store' -o -name '*.md' \) -delete
           test -f dist/index.html
           du -sh dist && ls -A dist
