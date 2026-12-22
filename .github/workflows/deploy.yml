@@ -1,9 +1,16 @@
-name: Deploy to all-inkl
+name: Deploy TVM artists site
 
-# Läuft nach jedem Merge nach main und startet auf dem Server das Skript ~/deploy.sh.
-# Die Zugangsdaten stehen als Secrets im Repo (Settings > Secrets and variables > Actions):
-#   DEPLOY_HOST, DEPLOY_USER, DEPLOY_SSH_KEY, DEPLOY_KNOWN_HOSTS
-# Fehlen sie, wird der Lauf übersprungen.
+# Laedt tvmartists.com per FTP ueber TLS (FTPS) auf den Server, nach jedem Merge nach main.
+# Hochgeladen wird NUR, was unten ausdruecklich aufgezaehlt ist (keine Arbeitsnotizen, nicht die Ordner anderer Domains).
+# Neue Ordner oder Dateiarten der Website muessen dort ergaenzt werden.
+#
+# Secrets (Settings > Secrets and variables > Actions); fehlen sie, schlaegt der Lauf fehl:
+#   TVM_FTP_HOST      FTP-Server
+#   TVM_FTP_USER      FTP-Benutzer, der nur den Ordner tvmartists.com sieht
+#   TVM_FTP_PASSWORD  dessen Passwort
+#   TVM_FTP_PATH      (optional) Zielordner, Standard "/"
+#
+# Es wird nie etwas auf dem Server geloescht.
 on:
   push:
     branches: [main]
@@ -20,19 +27,44 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
-      - name: Auf all-inkl ausrollen
-        env:
-          HOST: ${{ secrets.DEPLOY_HOST }}
-          USER_NAME: ${{ secrets.DEPLOY_USER }}
-          KEY: ${{ secrets.DEPLOY_SSH_KEY }}
-          KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+      - uses: actions/checkout@v4
+      - name: Build the website folder
         run: |
-          if [ -z "$HOST" ] || [ -z "$USER_NAME" ] || [ -z "$KEY" ] || [ -z "$KNOWN_HOSTS" ]; then
-            echo "Deploy-Secrets fehlen - Lauf wird übersprungen."
-            exit 0
+          set -euo pipefail
+          shopt -s nullglob
+          mkdir -p dist
+          cp ./*.html ./*.php ./*.js ./*.xml ./*.pdf favicon* apple-touch-icon.png robots.txt dist/
+          cp -r images ellichoi news-admin news-translations michael-sanderling dist/
+          rm -rf dist/michael-sanderling/personal
+          find dist \( -name '.DS_Store' -o -name '*.md' \) -delete
+          test -f dist/index.html
+          du -sh dist && ls -A dist
+      - name: Upload (FTPS)
+        env:
+          FTP_HOST: ${{ secrets.TVM_FTP_HOST }}
+          FTP_USER: ${{ secrets.TVM_FTP_USER }}
+          LFTP_PASSWORD: ${{ secrets.TVM_FTP_PASSWORD }}
+          FTP_PATH: ${{ secrets.TVM_FTP_PATH }}
+        run: |
+          set -euo pipefail
+          if [ -z "$FTP_HOST" ] || [ -z "$FTP_USER" ] || [ -z "$LFTP_PASSWORD" ]; then
+            echo "TVM FTP secrets are missing."
+            exit 1
           fi
-          install -m 700 -d ~/.ssh
-          printf '%s\n' "$KEY" > ~/.ssh/id_ed25519
-          chmod 600 ~/.ssh/id_ed25519
-          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
-          ssh -o BatchMode=yes -o StrictHostKeyChecking=yes "$USER_NAME@$HOST" deploy
+          REMOTE="${FTP_PATH:-/}"
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq lftp
+          # "cls index.html" bricht ab, wenn der Zielordner nicht die Website ist (falscher FTP-Benutzer oder Pfad)
+          lftp --env-password -u "$FTP_USER" "ftp://$FTP_HOST" <<LFTP
+          set cmd:fail-exit true
+          set ftp:ssl-force true
+          set ftp:ssl-protect-data true
+          set ssl:verify-certificate yes
+          set net:max-retries 3
+          set net:timeout 30
+          cd "$REMOTE"
+          cls -1 index.html
+          lcd dist
+          mirror --reverse --parallel=3 --no-perms --verbose
+          bye
+          LFTP
